@@ -4,15 +4,48 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <meta property="og:title" content="Who's on duty this week?">
-  <title>On Duty This Week</title>
+  <meta property="og:title" content="After-Hours Assembly Contact">
+  <title>After-Hours Assembly Contact</title>
+  <style>
+    body { font-family: sans-serif; line-height: 1.5; color: #222; max-width: 560px; margin: 0 auto; padding: 40px 20px; }
+    .contact { text-align: center; margin-bottom: 40px; }
+    .contact h1 { margin: 8px 0; }
+    #nowPhone { font-size: 24px; }
+    .next { margin-top: 24px; color: #555; }
+    .guide { border-top: 1px solid #ddd; padding-top: 8px; margin-top: 24px; }
+    .guide h2 { font-size: 18px; }
+    .guide ol { padding-left: 24px; }
+    .guide li { margin-bottom: 10px; }
+    .guide li.urgent { background: #fdecea; color: #b00020; font-weight: bold; border: 2px solid #b00020; border-radius: 6px; padding: 10px; list-style-position: inside; margin-left: -24px; }
+  </style>
 </head>
-<body style="text-align:center; font-family:sans-serif; padding-top:80px">
-  <p>On After-Hours Assembly Contact </p>
-  <h1 id="now"></h1>
-  <p><a id="nowPhone" style="font-size:24px"></a></p>
+<body>
+  <div class="contact">
+    <p><b>After-Hours Assembly Contact</b><br>This week</p>
+    <h1 id="now"></h1>
+    <a id="nowPhone"></a>
+    <p class="next">Next week: <span id="next"></span></p>
+  </div>
 
-  <p style="margin-top:48px">Next week: <span id="next"></span></p>
+  <div class="guide">
+    <h2>After-Hours Support (After 5:00 PM)</h2>
+    <ol>
+      <li>Contact the after-hours person for any inquiries.</li>
+      <li class="urgent">Only production-stopping equipment issues are considered emergencies.</li>
+      <li>All other requests will be handled the next business day.</li>
+      <li>Check today's contact above. KakaoTalk first, then call if no response.</li>
+    </ol>
+  </div>
+
+  <div class="guide" lang="ko">
+    <h2>업무 시간 외 지원 안내 (오후 5시 이후)</h2>
+    <ol>
+      <li>추가 문의는 시간 외 담당자에게 연락해 주세요.</li>
+      <li class="urgent">생산에 지장을 주는 설비 중단만 긴급 건으로 간주합니다.</li>
+      <li>그 외 문의는 다음 영업일에 처리됩니다.</li>
+      <li>위에서 당일 담당자를 확인 후 카톡으로 연락하시고, 답변이 없으면 전화해 주세요.</li>
+    </ol>
+  </div>
 
   <script>
     // Duty order: name and phone number
@@ -28,15 +61,13 @@
     const week = Math.floor((today - start) / (7 * 24 * 60 * 60 * 1000));
     const pick = n => members[((n % members.length) + members.length) % members.length];
 
-    function show(person, nameId, phoneId) {
-      document.getElementById(nameId).textContent = person.name;
-      const link = document.getElementById(phoneId);
-      link.textContent = person.phone;
-      link.href = "tel:" + person.phone.replace(/[^0-9+]/g, "");
-    }
+    const now = pick(week);
+    document.getElementById("now").textContent = now.name;
+    const phone = document.getElementById("nowPhone");
+    phone.textContent = now.phone;
+    phone.href = "tel:" + now.phone.replace(/[^0-9+]/g, "");
 
-    show(pick(week), "now", "nowPhone");
-    show(pick(week + 1), "next", "nextPhone");
+    document.getElementById("next").textContent = pick(week + 1).name;
   </script>
 </body>
 </html>
