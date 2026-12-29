@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta property="og:title" content="이번 주 당번 확인하기">
+  <title>이번 주 당번</title>
+</head>
+<body style="text-align:center; font-family:sans-serif; padding-top:80px">
+  <p>이번 주 당번</p>
+  <h1 id="now"></h1>
+  <p>다음 주: <span id="next"></span></p>
+
+  <script>
+    const members = ["Seungeui Song", "Youmi Pang", "Jae Park"]; // 당번 순서
+    const start = Date.UTC(2026, 11, 28); // 첫 주 월요일: 2026-12-28 (월은 0부터 시작)
+
+    const d = new Date();
+    const today = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+    const week = Math.floor((today - start) / (7 * 24 * 60 * 60 * 1000));
+    const pick = n => members[((n % members.length) + members.length) % members.length];
+
+    document.getElementById("now").textContent = pick(week);
+    document.getElementById("next").textContent = pick(week + 1);
+  </script>
+</body>
+</html>
